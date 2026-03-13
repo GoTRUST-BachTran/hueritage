@@ -1,0 +1,22 @@
+{
+  "name": "@private/monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Private Monorepo — Personal projects",
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev:travel": "nx dev @private/travel-frontend",
+    "build:travel": "nx build @private/travel-frontend",
+    "test:travel": "nx test @private/travel-frontend",
+    "dev:api": "nx dev @private/travel-backend",
+    "docker:up": "docker compose -f apps/travel/docker-compose.yml up -d",
+    "docker:down": "docker compose -f apps/travel/docker-compose.yml down"
+  },
+  "devDependencies": {
+    "nx": "^20.0.0",
+    "typescript": "^5.7.0"
+  }
+}

@@ -1,0 +1,37 @@
+# Agent Configuration — Private Monorepo
+
+organization: Private
+language: vi  # Luôn trả lời tiếng Việt
+
+projects:
+  travel:
+    path: apps/travel/
+    frontend:
+      language: typescript
+      framework: react-19
+      ui: shadcn-ui + tailwind
+      bundler: vite
+    backend:
+      language: typescript
+      framework: express
+      orm: prisma
+      database: postgresql
+    deployment:
+      method: docker-compose
+      target: self-hosted-pc
+      network: gotrust-internal
+
+coding_standards:
+  - strict typescript
+  - no hardcoded secrets
+  - zod validation at API boundaries
+  - prisma for all DB access
+  - vitest for testing
+  - eslint + prettier for code quality
+
+security:
+  - jwt authentication for admin
+  - helmet for HTTP security headers
+  - cors whitelist
+  - input validation with zod
+  - parameterized queries via prisma (no raw SQL)

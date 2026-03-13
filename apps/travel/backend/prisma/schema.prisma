@@ -1,0 +1,167 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================
+// Tour & Destination Models
+// ============================================
+
+model Destination {
+  id          String   @id @default(cuid())
+  name        String
+  slug        String   @unique
+  description String?
+  region      Region
+  province    String
+  imageUrl    String?
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  tours       Tour[]
+
+  @@map("destinations")
+}
+
+model Tour {
+  id            String      @id @default(cuid())
+  title         String
+  slug          String      @unique
+  description   String?
+  highlights    String[]
+  duration      String      // e.g. "3N2Đ"
+  maxGroupSize  Int         @default(20)
+  price         Int         // VND — stored as integer, NOT float
+  discountPrice Int?
+  rating        Float       @default(0)
+  reviewCount   Int         @default(0)
+  imageUrl      String?
+  gallery       String[]
+  isActive      Boolean     @default(true)
+  isFeatured    Boolean     @default(false)
+  destinationId String
+  destination   Destination @relation(fields: [destinationId], references: [id])
+  itineraries   Itinerary[]
+  bookings      Booking[]
+  reviews       Review[]
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  @@map("tours")
+}
+
+model Itinerary {
+  id          String @id @default(cuid())
+  dayNumber   Int
+  title       String
+  description String
+  tourId      String
+  tour        Tour   @relation(fields: [tourId], references: [id], onDelete: Cascade)
+
+  @@unique([tourId, dayNumber])
+  @@map("itineraries")
+}
+
+// ============================================
+// Booking & Customer
+// ============================================
+
+model Booking {
+  id            String        @id @default(cuid())
+  bookingCode   String        @unique
+  tourId        String
+  tour          Tour          @relation(fields: [tourId], references: [id])
+  customerName  String
+  customerEmail String
+  customerPhone String
+  numAdults     Int           @default(1)
+  numChildren   Int           @default(0)
+  totalPrice    Int           // VND — integer
+  status        BookingStatus @default(PENDING)
+  note          String?
+  travelDate    DateTime
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  @@map("bookings")
+}
+
+model Review {
+  id        String   @id @default(cuid())
+  tourId    String
+  tour      Tour     @relation(fields: [tourId], references: [id])
+  name      String
+  email     String
+  rating    Int      // 1-5
+  comment   String?
+  isVisible Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  @@map("reviews")
+}
+
+// ============================================
+// Contact & CMS
+// ============================================
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  message   String
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@map("contact_messages")
+}
+
+model Page {
+  id        String   @id @default(cuid())
+  slug      String   @unique
+  title     String
+  content   String
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("pages")
+}
+
+// ============================================
+// Admin User
+// ============================================
+
+model AdminUser {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String
+  role         String   @default("admin")
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("admin_users")
+}
+
+// ============================================
+// Enums
+// ============================================
+
+enum Region {
+  MIEN_BAC
+  MIEN_TRUNG
+  MIEN_NAM
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+  COMPLETED
+}
