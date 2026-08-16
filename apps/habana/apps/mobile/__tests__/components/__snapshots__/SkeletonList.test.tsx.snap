@@ -1,0 +1,563 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`SkeletonList renders custom count without stats 1`] = `
+<View
+  className="gap-3"
+>
+  <View
+    className="bg-surface rounded-xl p-4 flex-row items-center gap-3"
+  >
+    <View
+      style={
+        [
+          {
+            "backgroundColor": "#FFF3E8",
+            "borderRadius": 20,
+            "height": 40,
+            "width": 40,
+          },
+          {
+            "opacity": 0.4,
+          },
+          undefined,
+        ]
+      }
+    />
+    <View
+      className="flex-1 gap-1.5"
+    >
+      <View
+        style={
+          [
+            {
+              "backgroundColor": "#FFF3E8",
+              "borderRadius": 6,
+              "height": 14,
+              "width": "100%",
+            },
+            {
+              "opacity": 0.4,
+            },
+            undefined,
+          ]
+        }
+      />
+      <View
+        style={
+          [
+            {
+              "backgroundColor": "#FFF3E8",
+              "borderRadius": 4,
+              "height": 10,
+              "width": 120,
+            },
+            {
+              "opacity": 0.4,
+            },
+            undefined,
+          ]
+        }
+      />
+    </View>
+  </View>
+  <View
+    className="bg-surface rounded-xl p-4 flex-row items-center gap-3"
+  >
+    <View
+      style={
+        [
+          {
+            "backgroundColor": "#FFF3E8",
+            "borderRadius": 20,
+            "height": 40,
+            "width": 40,
+          },
+          {
+            "opacity": 0.4,
+          },
+          undefined,
+        ]
+      }
+    />
+    <View
+      className="flex-1 gap-1.5"
+    >
+      <View
+        style={
+          [
+            {
+              "backgroundColor": "#FFF3E8",
+              "borderRadius": 6,
+              "height": 14,
+              "width": "100%",
+            },
+            {
+              "opacity": 0.4,
+            },
+            undefined,
+          ]
+        }
+      />
+      <View
+        style={
+          [
+            {
+              "backgroundColor": "#FFF3E8",
+              "borderRadius": 4,
+              "height": 10,
+              "width": 120,
+            },
+            {
+              "opacity": 0.4,
+            },
+            undefined,
+          ]
+        }
+      />
+    </View>
+  </View>
+</View>
+`;
+
+exports[`SkeletonList renders default 4 skeleton rows with stats 1`] = `
+<View
+  className="gap-3"
+>
+  <View
+    className="flex-row gap-3 mb-2"
+  >
+    <View
+      className="w-20 h-22 rounded-xl items-center justify-center bg-surface-alt/40 gap-1.5"
+    >
+      <View
+        style={
+          [
+            {
+              "backgroundColor": "#FFF3E8",
+              "borderRadius": 12,
+              "height": 24,
+              "width": 24,
+            },
+            {
+              "opacity": 0.4,
+            },
+            undefined,
+          ]
+        }
+      />
+      <View
+        style={
+          [
+            {
+              "backgroundColor": "#FFF3E8",
+              "borderRadius": 6,
+              "height": 14,
+              "width": 36,
+            },
+            {
+              "opacity": 0.4,
+            },
+            undefined,
+          ]
+        }
+      />
+      <View
+        style={
+          [
+            {
+              "backgroundColor": "#FFF3E8",
+              "borderRadius": 4,
+              "height": 10,
+              "width": 28,
+            },
+            {
+              "opacity": 0.4,
+            },
+            undefined,
+          ]
+        }
+      />
+    </View>
+    <View
+      className="w-20 h-22 rounded-xl items-center justify-center bg-surface-alt/40 gap-1.5"
+    >
+      <View
+        style={
+          [
+            {
+              "backgroundColor": "#FFF3E8",
+              "borderRadius": 12,
+              "height": 24,
+              "width": 24,
+            },
+            {
+              "opacity": 0.4,
+            },
+            undefined,
+          ]
+        }
+      />
+      <View
+        style={
+          [
+            {
+              "backgroundColor": "#FFF3E8",
+              "borderRadius": 6,
+              "height": 14,
+              "width": 36,
+            },
+            {
+              "opacity": 0.4,
+            },
+            undefined,
+          ]
+        }
+      />
+      <View
+        style={
+          [
+            {
+              "backgroundColor": "#FFF3E8",
+              "borderRadius": 4,
+              "height": 10,
+              "width": 28,
+            },
+            {
+              "opacity": 0.4,
+            },
+            undefined,
+          ]
+        }
+      />
+    </View>
+    <View
+      className="w-20 h-22 rounded-xl items-center justify-center bg-surface-alt/40 gap-1.5"
+    >
+      <View
+        style={
+          [
+            {
+              "backgroundColor": "#FFF3E8",
+              "borderRadius": 12,
+              "height": 24,
+              "width": 24,
+            },
+            {
+              "opacity": 0.4,
+            },
+            undefined,
+          ]
+        }
+      />
+      <View
+        style={
+          [
+            {
+              "backgroundColor": "#FFF3E8",
+              "borderRadius": 6,
+              "height": 14,
+              "width": 36,
+            },
+            {
+              "opacity": 0.4,
+            },
+            undefined,
+          ]
+        }
+      />
+      <View
+        style={
+          [
+            {
+              "backgroundColor": "#FFF3E8",
+              "borderRadius": 4,
+              "height": 10,
+              "width": 28,
+            },
+            {
+              "opacity": 0.4,
+            },
+            undefined,
+          ]
+        }
+      />
+    </View>
+    <View
+      className="w-20 h-22 rounded-xl items-center justify-center bg-surface-alt/40 gap-1.5"
+    >
+      <View
+        style={
+          [
+            {
+              "backgroundColor": "#FFF3E8",
+              "borderRadius": 12,
+              "height": 24,
+              "width": 24,
+            },
+            {
+              "opacity": 0.4,
+            },
+            undefined,
+          ]
+        }
+      />
+      <View
+        style={
+          [
+            {
+              "backgroundColor": "#FFF3E8",
+              "borderRadius": 6,
+              "height": 14,
+              "width": 36,
+            },
+            {
+              "opacity": 0.4,
+            },
+            undefined,
+          ]
+        }
+      />
+      <View
+        style={
+          [
+            {
+              "backgroundColor": "#FFF3E8",
+              "borderRadius": 4,
+              "height": 10,
+              "width": 28,
+            },
+            {
+              "opacity": 0.4,
+            },
+            undefined,
+          ]
+        }
+      />
+    </View>
+  </View>
+  <View
+    className="bg-surface rounded-xl p-4 flex-row items-center gap-3"
+  >
+    <View
+      style={
+        [
+          {
+            "backgroundColor": "#FFF3E8",
+            "borderRadius": 20,
+            "height": 40,
+            "width": 40,
+          },
+          {
+            "opacity": 0.4,
+          },
+          undefined,
+        ]
+      }
+    />
+    <View
+      className="flex-1 gap-1.5"
+    >
+      <View
+        style={
+          [
+            {
+              "backgroundColor": "#FFF3E8",
+              "borderRadius": 6,
+              "height": 14,
+              "width": "100%",
+            },
+            {
+              "opacity": 0.4,
+            },
+            undefined,
+          ]
+        }
+      />
+      <View
+        style={
+          [
+            {
+              "backgroundColor": "#FFF3E8",
+              "borderRadius": 4,
+              "height": 10,
+              "width": 120,
+            },
+            {
+              "opacity": 0.4,
+            },
+            undefined,
+          ]
+        }
+      />
+    </View>
+  </View>
+  <View
+    className="bg-surface rounded-xl p-4 flex-row items-center gap-3"
+  >
+    <View
+      style={
+        [
+          {
+            "backgroundColor": "#FFF3E8",
+            "borderRadius": 20,
+            "height": 40,
+            "width": 40,
+          },
+          {
+            "opacity": 0.4,
+          },
+          undefined,
+        ]
+      }
+    />
+    <View
+      className="flex-1 gap-1.5"
+    >
+      <View
+        style={
+          [
+            {
+              "backgroundColor": "#FFF3E8",
+              "borderRadius": 6,
+              "height": 14,
+              "width": "100%",
+            },
+            {
+              "opacity": 0.4,
+            },
+            undefined,
+          ]
+        }
+      />
+      <View
+        style={
+          [
+            {
+              "backgroundColor": "#FFF3E8",
+              "borderRadius": 4,
+              "height": 10,
+              "width": 120,
+            },
+            {
+              "opacity": 0.4,
+            },
+            undefined,
+          ]
+        }
+      />
+    </View>
+  </View>
+  <View
+    className="bg-surface rounded-xl p-4 flex-row items-center gap-3"
+  >
+    <View
+      style={
+        [
+          {
+            "backgroundColor": "#FFF3E8",
+            "borderRadius": 20,
+            "height": 40,
+            "width": 40,
+          },
+          {
+            "opacity": 0.4,
+          },
+          undefined,
+        ]
+      }
+    />
+    <View
+      className="flex-1 gap-1.5"
+    >
+      <View
+        style={
+          [
+            {
+              "backgroundColor": "#FFF3E8",
+              "borderRadius": 6,
+              "height": 14,
+              "width": "100%",
+            },
+            {
+              "opacity": 0.4,
+            },
+            undefined,
+          ]
+        }
+      />
+      <View
+        style={
+          [
+            {
+              "backgroundColor": "#FFF3E8",
+              "borderRadius": 4,
+              "height": 10,
+              "width": 120,
+            },
+            {
+              "opacity": 0.4,
+            },
+            undefined,
+          ]
+        }
+      />
+    </View>
+  </View>
+  <View
+    className="bg-surface rounded-xl p-4 flex-row items-center gap-3"
+  >
+    <View
+      style={
+        [
+          {
+            "backgroundColor": "#FFF3E8",
+            "borderRadius": 20,
+            "height": 40,
+            "width": 40,
+          },
+          {
+            "opacity": 0.4,
+          },
+          undefined,
+        ]
+      }
+    />
+    <View
+      className="flex-1 gap-1.5"
+    >
+      <View
+        style={
+          [
+            {
+              "backgroundColor": "#FFF3E8",
+              "borderRadius": 6,
+              "height": 14,
+              "width": "100%",
+            },
+            {
+              "opacity": 0.4,
+            },
+            undefined,
+          ]
+        }
+      />
+      <View
+        style={
+          [
+            {
+              "backgroundColor": "#FFF3E8",
+              "borderRadius": 4,
+              "height": 10,
+              "width": 120,
+            },
+            {
+              "opacity": 0.4,
+            },
+            undefined,
+          ]
+        }
+      />
+    </View>
+  </View>
+</View>
+`;

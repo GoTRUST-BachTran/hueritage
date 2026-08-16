@@ -1,7 +1,13 @@
 # Agent Configuration — Private Monorepo
+# Solo developer — lean but complete
 
 organization: Private
 language: vi  # Luôn trả lời tiếng Việt
+developer_mode: solo  # 1 người, không cần approval gates phức tạp
+
+# ═══════════════════════════════════════
+# Projects
+# ═══════════════════════════════════════
 
 projects:
   travel:
@@ -21,17 +27,177 @@ projects:
       target: self-hosted-pc
       network: gotrust-internal
 
+  habana:
+    path: apps/habana/
+    mobile:
+      language: typescript
+      framework: react-native + expo-sdk-55
+      ui: nativewind-v4
+      navigation: expo-router
+      state: tanstack-query + zustand
+    backend:
+      platform: supabase
+      database: postgresql-15
+      auth: supabase-auth-phone-otp
+      storage: supabase-storage
+      realtime: supabase-realtime
+    deployment:
+      method: eas-build
+      platforms: [ios, android]
+      ota: eas-update
+      stores: [app-store, google-play]
+
+# ═══════════════════════════════════════
+# Agents (10 agents, 4 tiers)
+# ═══════════════════════════════════════
+
+agents:
+  # Tier 0: Router
+  router:
+    name: "@private"
+    file: .github/agents/private.md
+    role: Smart router — phân luồng request tới agent phù hợp
+    can_dispatch:
+      - pm
+      - dev-travel
+      - dev-habana
+      - qa
+      - privacy
+      - devops
+      - dba
+      - docs
+      - uiux
+
+  # Tier 1: Process
+  process:
+    pm:
+      name: "@pm"
+      file: .github/agents/pm.md
+      role: PM + Product Owner + Scrum Master + lightweight Architect
+      can_dispatch: [dev-travel, dev-habana, qa, docs]
+
+  # Tier 2: Development
+  development:
+    dev-travel:
+      name: "@dev-travel"
+      file: .github/agents/dev-travel.md
+      role: Full-stack Travel (Express + Prisma + React 19)
+      can_dispatch: [qa, dba, docs]
+
+    dev-habana:
+      name: "@dev-habana"
+      file: .github/agents/dev-habana.md
+      role: HaBaNa mobile (React Native + Expo + Supabase)
+      can_dispatch: [qa, privacy, dba, docs]
+
+  # Tier 3: Specialist
+  specialist:
+    qa:
+      name: "@qa"
+      file: .github/agents/qa.md
+      role: Testing + code review
+      can_dispatch: [devops, docs]
+
+    privacy:
+      name: "@privacy"
+      file: .github/agents/privacy.md
+      role: Children's data privacy (PDPA, App Store, RLS)
+      can_dispatch: []
+
+    uiux:
+      name: "@uiux"
+      file: .github/agents/uiux.md
+      role: Mobile-first UI/UX (Vietnamese market)
+      can_dispatch: []
+
+    dba:
+      name: "@dba"
+      file: .github/agents/dba.md
+      role: Prisma + Supabase schema/migrations/RLS
+      can_dispatch: []
+
+    devops:
+      name: "@devops"
+      file: .github/agents/devops.md
+      role: Docker/Portainer + EAS Build/Submit
+      can_dispatch: []
+
+    docs:
+      name: "@docs"
+      file: .github/agents/docs.md
+      role: Documentation sync
+      can_dispatch: []
+
+# ═══════════════════════════════════════
+# Pipeline (solo dev — streamlined)
+# ═══════════════════════════════════════
+
+pipeline:
+  travel: "@pm → @dev-travel → @qa → @devops → @docs"
+  habana: "@pm → @dev-habana → @qa → @privacy → @devops → @docs"
+
+# ═══════════════════════════════════════
+# Rules
+# ═══════════════════════════════════════
+
+rules:
+  mandatory:
+    - rules/code-quality.md
+    - rules/no-float-currency.md
+    - rules/sensitive-data.md
+    - rules/docs-sync.md
+
+  habana_specific:
+    - rules/children-data-privacy.md
+    - rules/app-store-compliance.md
+    - rules/supabase-rls.md
+    - rules/offline-first.md
+
+# ═══════════════════════════════════════
+# Skills
+# ═══════════════════════════════════════
+
+skills:
+  database:
+    - skills/supabase_rls_check/SKILL.md
+    - skills/prisma_migration_check/SKILL.md
+
+  mobile:
+    - skills/expo_build_preflight/SKILL.md
+    - skills/mobile_ux_review/SKILL.md
+
+  compliance:
+    - skills/privacy_scan/SKILL.md
+
+# ═══════════════════════════════════════
+# Workflows
+# ═══════════════════════════════════════
+
+workflows:
+  - workflows/feature-development.md
+  - workflows/mobile-release.md
+  - workflows/database-change.md
+  - workflows/privacy-audit.md
+  - workflows/deploy.md
+
+# ═══════════════════════════════════════
+# Coding Standards
+# ═══════════════════════════════════════
+
 coding_standards:
   - strict typescript
   - no hardcoded secrets
   - zod validation at API boundaries
-  - prisma for all DB access
-  - vitest for testing
+  - prisma for Travel DB access (no raw SQL)
+  - supabase SDK for HaBaNa DB access
+  - vitest/jest for testing
   - eslint + prettier for code quality
 
 security:
-  - jwt authentication for admin
+  - jwt authentication (Travel admin)
+  - supabase auth phone OTP (HaBaNa)
   - helmet for HTTP security headers
   - cors whitelist
   - input validation with zod
-  - parameterized queries via prisma (no raw SQL)
+  - RLS on all Supabase tables
+  - children's data privacy (PDPA Vietnam)

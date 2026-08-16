@@ -1,0 +1,23 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`EmptyState matches snapshot 1`] = `
+<View
+  accessibilityLabel="Không có bản ghi. Bắt đầu theo dõi ngay"
+  accessibilityRole="text"
+  className="flex-1 items-center justify-center px-8 py-12"
+>
+  <View
+    className="h-20 w-20 items-center justify-center rounded-full bg-primary-light mb-4"
+  />
+  <Text
+    className="font-heading text-h3 text-text text-center"
+  >
+    Không có bản ghi
+  </Text>
+  <Text
+    className="font-body text-body text-text-secondary text-center mt-2"
+  >
+    Bắt đầu theo dõi ngay
+  </Text>
+</View>
+`;
